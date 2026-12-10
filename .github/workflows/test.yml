@@ -1,0 +1,24 @@
+﻿name: test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Run test suite
+        run: npm test
+      - name: Lint the bundled rules
+        run: |
+          node bin/alertlint.js check examples/clean.json
+          node bin/alertlint.js check examples/sloppy.json

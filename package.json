@@ -1,0 +1,32 @@
+{
+  "name": "alertlint",
+  "version": "0.1.0",
+  "description": "Lint Prometheus alerting rules: no for-clause, missing severity, high-cardinality labels, duplicate names, alerts that page without a runbook",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "alertlint": "bin/alertlint.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "prometheus",
+    "alerting",
+    "observability",
+    "sre",
+    "lint",
+    "monitoring"
+  ],
+  "license": "MIT",
+  "author": "Siddharth Srivastava"
+}

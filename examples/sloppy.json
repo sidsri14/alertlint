@@ -1,0 +1,22 @@
+{
+  "groups": [
+    {
+      "name": "mixed",
+      "rules": [
+        {
+          "alert": "Flapping",
+          "expr": "up == 0",
+          "labels": {},
+          "annotations": {}
+        },
+        {
+          "alert": "PerUserSpike",
+          "expr": "sum by (user_id) (rate(logins[5m])) > 5",
+          "for": "0s",
+          "labels": { "severity": "warning" },
+          "annotations": { "summary": "Per-user spike" }
+        }
+      ]
+    }
+  ]
+}

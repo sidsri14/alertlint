@@ -1,0 +1,16 @@
+{
+  "groups": [
+    {
+      "name": "service",
+      "rules": [
+        {
+          "alert": "HighErrorRate",
+          "expr": "sum by (service) (rate(http_requests_failed_total[5m])) > 0.05",
+          "for": "5m",
+          "labels": { "severity": "critical" },
+          "annotations": { "summary": "High error rate on {{ $labels.service }}", "runbook_url": "https://runbooks.example/HighErrorRate" }
+        }
+      ]
+    }
+  ]
+}
